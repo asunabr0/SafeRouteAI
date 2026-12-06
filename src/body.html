@@ -1,0 +1,82 @@
+<div id="app">
+  <header>
+    <div class="logo" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h5a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1h-5"/><path d="M3 12h11"/><path d="m10 8 4 4-4 4"/></svg></div>
+    <h1>Safe Route <span>AI</span></h1>
+    <button class="icon-btn" id="infoBtn" aria-label="О приложении"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 11v6M12 7.5v.01"/></svg></button>
+  </header>
+  <main>
+    <section class="top">
+      <div class="banner" id="banner" aria-live="polite">
+        <div class="spark"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M10 3l1.6 4.6L16 9l-4.4 1.4L10 15l-1.6-4.6L4 9l4.4-1.4zM18 13l.9 2.6L21.5 16.5l-2.6.9L18 20l-.9-2.6-2.6-.9 2.6-.9z"/></svg></div>
+        <div><b id="bTitle"></b><small id="bSub"></small></div>
+      </div>
+      <div class="chips" role="group" aria-label="Тип маршрута">
+        <button class="chip" id="chipEvac" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="1.8"/><path d="M8 21l3-6-2-3 3-3 3 3h3M11 15l3 2 1 4M9.5 9.5 7 11"/></svg>Эвакуация</button>
+        <button class="chip" id="chipAcc" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 8v6h4l3 5M12 11h4M8.5 13a5 5 0 1 0 6 7"/></svg>Доступный</button>
+        <button class="chip" id="chipPpo" aria-pressed="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/><path d="M7 6l3.500 5M7 18l3.500-5M14 12h3"/></svg>Нейросеть</button>
+        <button class="chip" id="chipCrowd" aria-pressed="false">Толпа</button>
+      </div>
+    </section>
+    <div class="mapwrap" id="mapwrap">
+      <canvas id="cv" aria-label="План здания с маршрутом"></canvas>
+      <div class="hint" id="hint"><span id="hintText"></span><button id="hintBtn" hidden>Отмена</button></div>
+      <button class="fab" id="layersBtn" aria-label="Слои и опасности"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 16.5 9 5 9-5"/></svg></button>
+      <button class="fab" id="locBtn" aria-label="Показать моё место"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M20.5 3.5 3.5 10.8l6.7 2.4 2.5 6.8z"/></svg></button>
+      <button class="floorpill" id="floorBtn" aria-haspopup="listbox"><span id="floorTxt">3 этаж</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="pop" id="floorPop" role="listbox" hidden></div>
+      <div class="pop" id="layerPop" hidden>
+        <button id="lbLabels" aria-pressed="true"><span id="lbLabelsTxt">Названия комнат: вкл</span></button>
+        <button id="lbFire"><svg width="18" height="18" viewBox="0 0 24 24" fill="#ff5a1f"><path d="M12 2s5 4.5 5 9.5a5 5 0 0 1-10 0c0-2 1-3.500 2-4.500 0 2 1 3 2 3 0-3-1-5 1-8z"/></svg>Поставить очаг огня</button>
+        <button id="lbStoch" aria-pressed="false"><span id="lbStochTxt">Нейросеть: без случайности</span></button>
+        <button id="lbRetry">Новая попытка нейросети</button>
+        <button id="lbQr"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h3M20 17v4"/></svg>QR-метки на стенах</button>
+        <button id="lbClear"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 5l14 14M19 5 5 19"/></svg><span id="lbClearTxt">Убрать очаги</span></button>
+      </div>
+    </div>
+    <section class="sheet" id="sheet" aria-live="polite">
+      <div class="grab"></div>
+      <div class="sum">
+        <div><h2 id="sTitle"></h2><p id="sSub"></p></div>
+        <span class="badge" id="sBadge"></span>
+      </div>
+      <div class="actions">
+        <button class="btn sec" id="stepsBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4.500 6h.01M4.500 12h.01M4.500 18h.01"/></svg>Шаги</button>
+        <button class="btn pri" id="goBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M20.500 3.500 3.500 10.800l6.700 2.400 2.500 6.800z"/></svg><span id="goTxt">Начать навигацию</span></button>
+      </div>
+    </section>
+    <section class="sheet crowd" id="crowdSheet" hidden aria-live="polite">
+      <div class="grab"></div>
+      <div class="sum"><div><h2 id="cTitle"></h2><p id="cSub"></p></div><span class="badge" id="cBadge"></span></div>
+      <div class="bar" aria-hidden="true"><i id="cBar"></i></div>
+      <div class="crow"><label for="cRange">Людей в здании</label><b id="cN">200</b><input id="cRange" type="range" min="50" max="500" step="50" value="200"></div>
+      <div class="exrow" id="cExits" role="group" aria-label="Выходы"></div>
+      <div class="segrow"><button class="seg" id="cBal" aria-pressed="false">Распределять по выходам</button><button class="seg" id="cSpeed" aria-label="Скорость">×30</button></div>
+      <div class="actions"><button class="btn sec" id="cReset">Заново</button><button class="btn pri" id="cGo">Запустить</button></div>
+    </section>
+    <div class="drawer" id="crowdDrawer" hidden>
+      <header><h3>Итоги эвакуации</h3><button class="close" data-close>Закрыть</button></header>
+      <div class="about" id="cReport"></div>
+    </div>
+    <div class="drawer" id="stepsDrawer" hidden>
+      <header><h3>Шаги маршрута</h3><button class="close" data-close>Закрыть</button></header>
+      <ol id="stepsList"></ol>
+    </div>
+    <div class="drawer" id="qrDrawer" hidden>
+      <header><h3>QR-метки на стенах</h3><button class="close" data-close>Закрыть</button></header>
+      <div class="about" style="padding-bottom:6px;flex:none;overflow:visible"><p>На каждой метке закодирован этаж и место. Телефон считывает код камерой и открывает приложение уже с вашим положением. Здесь можно «считать» метку кнопкой.</p></div>
+      <ol id="qrList"></ol>
+    </div>
+    <div class="drawer" id="aboutDrawer" hidden>
+      <header><h3>О приложении</h3><button class="close" data-close>Закрыть</button></header>
+      <div class="about">
+        <p><b>Что это.</b> Прототип интерфейса SafeRoute AI. План здания ЕНУ (7 этажей) взят из данных проекта: одна клетка плана равна одному метру.</p>
+        <p><b>Как строится маршрут.</b> В режимах «Эвакуация» и «Доступный» маршрут строит алгоритм Дейкстры по сетке здания с учётом огня, дыма и лестниц, как планировщик RiskAwareDijkstra в Unity.</p>
+        <p><b>Нейросеть.</b> Режим «Нейросеть» запускает ту же сеть PPO с памятью LSTM, что обучалась в Unity (модель SafeRouteENU7): 41 наблюдение, шаг каждые 0,1 с, скорость 2 м/с, лестница 6 с. Физика Unity пересчитана на JavaScript, поэтому результаты близки к Unity, но не совпадают с ним до шага: на 200 случайных стартах пересчёт дал 61% успеха (без случайности) и 66% (со случайностью), в Unity было 62,5% и 70,5%. Нейросеть может не найти выход: в проверке Unity на 200 сценариях она выходила в 62,5% случаев, особенно часто застревая в аудиториях. Это честный результат модели, а не ошибка интерфейса.</p>
+        <p><b>Что упрощено.</b> Своё место нужно указать нажатием на карту, потому что внутри здания нет GPS. Скорость ходьбы 1,2 м/с, один лестничный пролёт засчитан как 8 м. Лифты в данных не заданы, поэтому «Доступный маршрут» работает только с 1 этажа. Дым распространяется на 10 м по проходимым клеткам и не меняется со временем.</p>
+        <p><b>Толпа.</b> Режим «Толпа» запускает до 500 человек одновременно. Люди идут к ближайшему открытому выходу. Двери, вертушки и лестницы пропускают ограниченное число людей в секунду (дверь 1,3 чел/с на метр ширины, лестница 1 чел/с), скорость падает с плотностью (формула Вайдманна). Один метр на плане считается шириной выхода и двери: настоящие размеры нужно заменить данными здания. Это упрощённая модель для сравнения сценариев, а не точный прогноз.</p>
+        <p><b>Положение.</b> Место определяется по QR-меткам на стенах (у лестниц и в коридорах) или нажатием на карту. GPS внутри здания не используется: он не определяет этаж и ошибается на десятки метров.</p>
+        <p><b>Как пользоваться.</b> Нажмите на карту, чтобы указать, где вы. Кнопка со слоями позволяет поставить очаг огня: маршрут обойдёт его. Кнопка «Начать навигацию» показывает движение по маршруту.</p>
+      </div>
+    </div>
+  </main>
+</div>
