@@ -23,3 +23,10 @@
 - src/crowd.js: симуляция толпы (режим «Толпа»: очереди у дверей, плотность, итоги эвакуации).
 - src/weights.js: веса нейросети из SafeRouteENU7.onnx. src/nn.js: прямой проход сети. src/agent.js: наблюдения и физика агента.
 - src/app.js, head.html, body.html: интерфейс. build.py собирает index.html из этих файлов (python3 build.py).
+
+## Скриншоты
+
+![Этажи в Unity](docs/screenshots/unity_floors.png)
+![Лестница](docs/screenshots/unity_stairs.png)
+![Аудитория](docs/screenshots/unity_classroom.png)
+![Приложение](docs/screenshots/app_mockup.png)
